@@ -102,6 +102,13 @@ function initGw2Formatter() {
     btnClearOut.disabled = !has;
   }
 
+  // URI defaults: ?title=Temple%20of%20Febe%20CM&time=19:00
+  const params = new URLSearchParams(window.location.search);
+  const qTitle = params.get("title");
+  const qTime = params.get("time");
+  if (qTitle !== null) elTitle.value = qTitle;
+  if (qTime !== null) elTime.value = qTime;
+
   elInput.addEventListener("input", updateParsedCount);
   updateParsedCount();
 
